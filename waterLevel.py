@@ -2,27 +2,36 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# Generate time values from 0 to 30 seconds
-time = np.arange(0, 31, 1)
+# Generate time values
+time = np.arange(0, 301, 1)
 
-# Simulate water level during tank filling
-water_level = 20 + time
+# Generate ideal water-level readings
+actual_level = 20 + (0.2 * time)
 
-# Create a dataset
+# Generate random sensor noise
+noise = np.random.normal(0, 0.3, len(time))
+
+# Add noise to the actual readings
+measured_level = actual_level + noise
+
+# Create dataset
 data = pd.DataFrame({
-    "Time (seconds)": time,
-    "Water Level (cm)": water_level
+    "Time": time,
+    "Actual_Level": actual_level,
+    "Measured_Level": measured_level
 })
 
-# Display the first 10 readings
+# Display first 10 readings
 print(data.head(10))
 
-# Plot the water level
-plt.plot(time, water_level)
+# Plot both readings
+plt.plot(time, actual_level, label="Actual Water Level")
+plt.plot(time, measured_level, label="Radar Measurement")
 
 plt.xlabel("Time (seconds)")
 plt.ylabel("Water Level (cm)")
-plt.title("Tank Water Level During Filling")
+plt.title("Water Level with Sensor Noise")
 
+plt.legend()
 plt.grid()
 plt.show()
